@@ -1,6 +1,6 @@
 {
   "name": "swagger-docs-basic-auth-middleware",
-  "version": "0.1.4",
+  "version": "1.0.0",
   "description": "Reusable Express middleware to protect Swagger docs with basic auth and cookie session.",
   "author": {
     "name": "Ricardo Fernandes"
