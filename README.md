@@ -6,11 +6,15 @@ Middleware reutilizable para proteger Swagger Docs con:
 - Cookie HttpOnly de sesion
 - Fallback Basic Auth para otras rutas protegidas
 
+- https://www.npmjs.com/package/swagger-docs-basic-auth-middleware?activeTab=readme
+
 ## Instalacion
 
 ```bash
 npm install swagger-docs-basic-auth-middleware
 ```
+
+
 
 ## Uso rapido (Express)
 
