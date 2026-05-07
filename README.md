@@ -14,66 +14,29 @@ Middleware reutilizable para proteger Swagger Docs con:
 npm install swagger-docs-basic-auth-middleware
 ```
 
-
-
 ## Uso rapido (Express)
 
 ```ts
-import express from 'express';
-import { createSwaggerDocsAuthMiddleware } from 'swagger-docs-basic-auth-middleware';
+import express from "express";
+import { createSwaggerDocsAuthMiddleware } from "swagger-docs-basic-auth-middleware";
 
 const app = express();
 app.use(express.urlencoded({ extended: false }));
 
 const swaggerAuth = createSwaggerDocsAuthMiddleware({
   credentials: {
-    username: process.env.SWAGGER_USER ?? '',
-    password: process.env.SWAGGER_PASSWORD ?? ''
+    username: process.env.SWAGGER_USER ?? "",
+    password: process.env.SWAGGER_PASSWORD ?? "",
   },
   serverPath: process.env.SERVER_PATH,
-  docsPath: '/docs',
+  docsPath: "/docs",
   branding: {
-    appName: 'Gateway Docs'
-  }
+    appName: "Gateway Docs",
+  },
 });
 
-app.use('/docs', swaggerAuth);
+app.use("/docs", swaggerAuth);
 ```
-
-## Uso en NestJS
-
-```ts
-import { Logger, MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { createSwaggerDocsAuthMiddleware } from 'swagger-docs-basic-auth-middleware';
-
-@Module({})
-export class SecurityModule implements NestModule {
-  constructor(
-    private readonly configService: ConfigService,
-    private readonly logger: Logger
-  ) {}
-
-  configure(consumer: MiddlewareConsumer): void {
-    const middleware = createSwaggerDocsAuthMiddleware({
-      credentials: {
-        username: this.configService.getOrThrow<string>('SWAGGER_USER'),
-        password: this.configService.getOrThrow<string>('SWAGGER_PASSWORD')
-      },
-      serverPath: this.configService.get<string>('SERVER_PATH'),
-      docsPath: '/docs',
-      logger: {
-        debug: (message) => this.logger.debug(message),
-        error: (message) => this.logger.error(message)
-      }
-    });
-
-    consumer.apply(middleware).forRoutes('/docs');
-  }
-}
-```
-
-`docsPath` y `forRoutes(...)` deben apuntar al mismo endpoint de Swagger.
 
 ## API
 
@@ -126,21 +89,21 @@ Ejemplo completo de personalizacion:
 ```ts
 const swaggerAuth = createSwaggerDocsAuthMiddleware({
   credentials: {
-    username: process.env.SWAGGER_USER ?? '',
-    password: process.env.SWAGGER_PASSWORD ?? ''
+    username: process.env.SWAGGER_USER ?? "",
+    password: process.env.SWAGGER_PASSWORD ?? "",
   },
-  docsPath: '/docs',
+  docsPath: "/docs",
   branding: {
-    appName: 'Portal Tecnico',
-    loginTitle: 'Ingresar a Swagger',
-    loginSubtitle: 'Solo personal autorizado.',
-    loginErrorMessage: 'Usuario o contrasena incorrectos.',
-    usernameLabel: 'Usuario',
-    passwordLabel: 'Clave',
-    submitButtonLabel: 'Iniciar sesion',
-    faviconHref: '/assets/favicon.png',
-    logoHref: '/assets/logo.svg'
-  }
+    appName: "Portal Tecnico",
+    loginTitle: "Ingresar a Swagger",
+    loginSubtitle: "Solo personal autorizado.",
+    loginErrorMessage: "Usuario o contrasena incorrectos.",
+    usernameLabel: "Usuario",
+    passwordLabel: "Clave",
+    submitButtonLabel: "Iniciar sesion",
+    faviconHref: "/assets/favicon.png",
+    logoHref: "/assets/logo.svg",
+  },
 });
 ```
 
@@ -254,6 +217,30 @@ Solucion:
 npm install
 npm run build
 npm run test
+```
+
+## Demo local (login en navegador)
+
+Puedes levantar un servidor demo dentro de este repositorio para probar el formulario de login.
+
+```bash
+npm install
+npm run demo:local
+```
+
+Abre:
+
+- http://localhost:3030/docs
+
+Credenciales por defecto:
+
+- Usuario: `admin`
+- Contrasena: `admin123`
+
+Opcionalmente puedes cambiarlo con variables de entorno:
+
+```bash
+SWAGGER_USER=miusuario SWAGGER_PASSWORD=miclave PORT=3030 npm run demo:local
 ```
 
 ## Publicar en npm

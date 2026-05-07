@@ -1,6 +1,6 @@
 {
   "name": "swagger-docs-basic-auth-middleware",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Reusable Express middleware to protect Swagger docs with basic auth and cookie session.",
   "author": {
     "name": "Ricardo Fernandes"
@@ -24,7 +24,8 @@
     "clean": "rm -rf dist",
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "demo:local": "npm run build && node examples/local-demo/server.mjs"
   },
   "peerDependencies": {
     "express": ">=4 <6"
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@types/express": "^5.0.3",
     "@types/node": "^22.15.17",
+    "@types/supertest": "^7.2.0",
     "express": "^5.1.0",
     "supertest": "^7.1.0",
     "tsup": "^8.5.0",
